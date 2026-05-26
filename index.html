@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dhani Lanka's Spicy Adventure 🌶️❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome Icons for symbols -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Ambient Glow Effects -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Decorative Floating Background Stickers -->
+  <div class="floating-sticker"
+    style="top: 10%; left: 4%; width: 55px; height: 55px; animation: float-slow 8s infinite alternate;">
+    <img src="assets/chilli_sticker.png" alt="Chilli Bg Sticker">
+  </div>
+  <div class="floating-sticker"
+    style="top: 22%; right: 4%; width: 55px; height: 55px; animation: float-slow 11s infinite alternate-reverse;">
+    <img src="assets/cat_sticker.png" alt="Cat Bg Sticker">
+  </div>
+  <div class="floating-sticker"
+    style="bottom: 28%; left: 6%; width: 55px; height: 55px; animation: float-slow 9s infinite alternate-reverse;">
+    <img src="assets/sunflower_sticker.png" alt="Sunflower Bg Sticker">
+  </div>
+  <div class="floating-sticker"
+    style="bottom: 12%; right: 4%; width: 55px; height: 55px; animation: float-slow 10s infinite alternate;">
+    <img src="assets/panda_sticker.png" alt="Panda Bg Sticker">
+  </div>
+
+  <!-- Main Mobile Shell -->
+  <div class="app-container">
+
+    <!-- ============================================== -->
+    <!-- SCREEN 1: THE SPLASH / INTRO SCREEN            -->
+    <!-- ============================================== -->
+    <div id="screen-intro" class="screen active">
+      <div class="sticker-logo-wrapper">
+        <div class="pulse-glow-ring"></div>
+        <img src="assets/chilli_sticker.png" alt="Cute Chilli Sticker" class="logo-sticker">
+      </div>
+
+      <div class="intro-content">
+        <span class="sub-tag">For Anisha Mallick</span>
+        <h1 class="title-primary">Dhani Lanka</h1>
+        <h2 class="subtitle-cursive">Spicy Adventure</h2>
+        <p class="desc-text">
+          A sweet and spicy interactive game designed especially for my favorite little chilli!
+        </p>
+
+        <!-- Loading Progress System -->
+        <div class="loading-bar-container">
+          <div id="intro-loader" class="loading-progress"></div>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary" style="opacity: 0; transform: translateY(10px); pointer-events: none;">
+        LET'S SPICE IT UP! <i class="fa-solid fa-fire-flame-curved"></i>
+      </button>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SCREEN 2: CHILLI CATCH MINI-GAME               -->
+    <!-- ============================================== -->
+    <div id="screen-game" class="screen hidden">
+      <div class="header-section">
+        <span class="sub-tag">Level 01: Spicy Catch</span>
+        <h2 class="title-primary" style="font-size: 1.6rem; margin-bottom: 0;">Catch the Chillies!</h2>
+        <p class="desc-text" style="font-size: 0.75rem;">Gather 10 chillies before running out of hearts!</p>
+      </div>
+
+      <!-- Game HUD (Heads-up Display) -->
+      <div class="game-hud">
+        <div class="hud-item">
+          <i class="fa-solid fa-heart"></i>
+          <span id="game-lives" class="score-val">3</span>
+        </div>
+        <div class="hud-item">
+          <i class="fa-solid fa-pepper-hot"></i>
+          <span id="game-score" class="chilli-val">0</span> / 10
+        </div>
+      </div>
+
+      <!-- Game Canvas Container -->
+      <div class="game-canvas-wrapper">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Interactive Instruction Cards -->
+        <div id="game-instructions-overlay" class="game-instructions glass-panel">
+          <i class="fa-solid fa-arrows-left-right-to-line"
+            style="font-size: 2rem; color: var(--accent-pink); margin-bottom: 0.5rem; display: block;"></i>
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.25rem;">
+            Control the Basket</h3>
+          <p>
+            Move your finger/mouse to drag the cute basket. Collect falling red chillies and hearts. Avoid catching ice
+            cubes!
+          </p>
+          <span
+            style="font-size: 0.75rem; color: var(--accent-pink); font-weight: 800; display: inline-block; margin-top: 1rem; text-transform: uppercase; letter-spacing: 0.1em; animation: pulse-icon 1s infinite alternate;">Tap
+            anywhere to play</span>
+        </div>
+      </div>
+
+      <!-- Mobile On-Screen Action Buttons (Touch Support Overlay) -->
+      <div class="game-controls-overlay">
+        <button id="btn-move-left" class="control-btn"><i class="fa-solid fa-angle-left"></i></button>
+        <button id="btn-move-right" class="control-btn"><i class="fa-solid fa-angle-right"></i></button>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SCREEN 2.5: SPICY MATCH (MEMORY CARD GAME)     -->
+    <!-- ============================================== -->
+    <div id="screen-memory" class="screen hidden">
+      <!-- Peeking character -->
+      <img src="assets/panda_sticker.png" alt="Peeking Panda" class="peeking-sticker"
+        style="top: 9%; right: 10px; width: 62px; height: 62px; transform: rotate(15deg);">
+
+      <div class="header-section">
+        <span class="sub-tag">Level 02: Spicy Match</span>
+        <h2 class="title-primary" style="font-size: 1.6rem; margin-bottom: 0;">Match the Pairs</h2>
+        <p class="desc-text" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Match all 4 cute couples to unlock the
+          secret quiz! 💕</p>
+        <button id="btn-shuffle-memory" class="btn-primary"
+          style="padding: 0.45rem 0.85rem; font-size: 0.7rem; width: auto; display: inline-flex; margin: 0.25rem 0 0 0; border-radius: 10px; box-shadow: none; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+          SHUFFLE CARDS <i class="fa-solid fa-arrows-rotate" style="font-size: 0.7rem; margin-left: 0.35rem;"></i>
+        </button>
+      </div>
+
+      <div class="memory-grid" id="memory-cards-grid">
+        <!-- Cards generated dynamically via script.js -->
+      </div>
+
+      <!-- Next Level Button Container (Initially Hidden) -->
+      <div id="memory-next-container"
+        style="width: 100%; display: none; flex-direction: column; gap: 0.5rem; z-index: 100;">
+        <button id="btn-to-level-3" class="btn-primary" style="margin-top: 0.5rem;">
+          GO TO LEVEL 3 <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button id="btn-restart-memory" class="btn-primary"
+          style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none; padding: 0.8rem; font-size: 0.75rem;">
+          PLAY AGAIN <i class="fa-solid fa-rotate-left" style="font-size: 0.75rem; margin-left: 0.35rem;"></i>
+        </button>
+      </div>
+
+      <!-- Bottom spacer for alignment -->
+      <div id="memory-bottom-spacer" style="height: 1px; width: 100%;"></div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SCREEN 3: SPICY QUIZ (THE YES/NO DODGER)       -->
+    <!-- ============================================== -->
+    <div id="screen-quiz" class="screen hidden">
+      <!-- Peeking character -->
+      <img src="assets/cat_sticker.png" alt="Peeking Cat" class="peeking-sticker"
+        style="bottom: 14%; left: 10px; width: 65px; height: 65px; transform: rotate(-10deg); z-index: 105;">
+
+      <div class="header-section">
+        <span class="sub-tag">Level 03: Spicy Quiz</span>
+        <h2 class="title-primary" style="font-size: 1.6rem; margin-bottom: 0;">Truth or Heart?</h2>
+        <p class="desc-text" style="font-size: 0.75rem;">Answer honestly, my dear Dhani Lanka!</p>
+      </div>
+
+      <div class="quiz-container">
+        <!-- Interactive Sassy Speeches -->
+        <div id="quiz-sassy-speech" class="sassy-bubble">Nice try! 😜</div>
+
+        <div class="quiz-card glass-panel">
+          <div class="quiz-progress-dots">
+            <div class="quiz-dot active"></div>
+            <div class="quiz-dot"></div>
+            <div class="quiz-dot"></div>
+            <div class="quiz-dot"></div>
+          </div>
+
+          <h3 id="quiz-question-text" class="question-text">
+            তুমি কি পুরো মহাবিশ্বের সবচেয়ে কিউট ধানি লঙ্কা নাকি? 🌶️✨
+          </h3>
+
+          <div class="quiz-buttons-area" id="quiz-buttons-container">
+            <button id="btn-yes" class="quiz-btn btn-yes">YES! ❤️</button>
+            <button id="btn-no" class="quiz-btn btn-no">NO 😢</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer spacer to align with other screens -->
+      <div style="height: 1px; width: 100%;"></div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SCREEN 4: CELEBRATION & LOVE CARD             -->
+    <!-- ============================================== -->
+    <div id="screen-celebration" class="screen hidden">
+      <!-- Confetti layer specifically bound to cards background -->
+      <canvas id="confetti-canvas"></canvas>
+
+      <div class="header-section">
+        <span class="sub-tag">Yay! You Said Yes! 🎉</span>
+        <h2 class="title-primary" style="font-size: 1.5rem; margin-bottom: 0;">Sweet & Spicy Someone Very Close</h2>
+      </div>
+
+      <div class="celebration-wrapper">
+        <!-- Interactive double bordered Card -->
+        <div class="love-card-outer">
+          <div id="app-love-card" class="love-card">
+            <div class="crown-wrapper">
+              <i class="fa-solid fa-crown animate-bounce"></i>
+            </div>
+
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 900; margin-bottom: 0.25rem;">
+              For My Dhani Lanka</h3>
+            <p
+              style="font-size: 0.7rem; text-transform: uppercase; color: var(--accent-pink); letter-spacing: 0.15em; font-weight: 700;">
+              Miss Anisha Mallick</p>
+
+            <div class="flirty-message-box">
+              <span id="flirty-line-display">"You are my favorite kind of spice — hot, cute, and absolutely addictive.
+                🌶️❤️"</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creator's Message Card -->
+        <div class="creator-message-card glass-panel">
+          <h4 class="creator-message-title">Message from the Creator ✍️</h4>
+          <p class="creator-message-text">Kemon laglo jonmodin er chotto surprize ta? Ar valo thak sustho thak emon
+            vabei paglami korte thak sara bochor. Abaro ek bar Happy Birth Day Miss Dhani Lanka....</p>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="width: 100%; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; z-index: 100;">
+        <button id="btn-next-message" class="btn-primary">
+          MORE SPICY LINES <i class="fa-solid fa-heart-pulse"></i>
+        </button>
+        <button id="btn-restart" class="btn-primary"
+          style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none; padding: 0.8rem; font-size: 0.75rem;">
+          REPLAY GAME <i class="fa-solid fa-rotate-left"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
